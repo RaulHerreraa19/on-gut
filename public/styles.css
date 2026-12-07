@@ -1,0 +1,252 @@
+/* On Gut · estilos compartidos. Móvil primero (390 px); lo de escritorio va en @media (min-width). */
+
+:root {
+  --crema: #F4F0E4;
+  --crema-2: #EAE4D2;
+  --tarjeta: #FBF9F2;
+  --olivo: #84904F;          /* íconos, bordes y títulos grandes (no texto pequeño) */
+  --olivo-fuerte: #5F6B32;   /* botones y enlaces */
+  --tinta: #3D4224;
+  --suave: #6B6D58;          /* texto secundario: solo sobre crema o tarjeta (sobre crema-2 usa tinta) */
+  --linea: #DCD5BF;
+  --error: #A3402B;
+  --exito: #4F7A3A;
+  --exito-texto: #3E6B2C;    /* el verde de éxito, un poco más oscuro, para texto (contraste AA) */
+  --whatsapp: #25D366;
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --margen: 16px;
+  --radio: 16px;
+  --alto-encabezado: 60px;
+  --alto-barra: 56px;        /* barra fija "Ver carrito" */
+  --safe-abajo: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--alto-encabezado) + 8px); }
+body {
+  margin: 0; background: var(--crema); color: var(--tinta);
+  font: 400 16px/1.5 var(--sans);
+  overflow-x: hidden;
+}
+/* Deja lugar abajo para que la barra fija no tape el final de la página. */
+body.con-barra { padding-bottom: calc(var(--alto-barra) + var(--safe-abajo) + 8px); }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 30px; }
+h2 { font-size: 28px; }
+h3 { font-size: 20px; }
+p { margin: 0; }
+a { color: var(--olivo-fuerte); }
+em { font-style: italic; }
+
+:focus-visible { outline: 3px solid var(--olivo); outline-offset: 2px; border-radius: 6px; }
+main:focus { outline: none; }
+
+.contenedor { width: 100%; max-width: 1100px; margin-inline: auto; padding-inline: var(--margen); }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.saltar { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--olivo-fuerte); color: #fff; padding: 10px 16px; border-radius: 999px; }
+.saltar:focus { top: 8px; }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid transparent;
+  font: 500 16px/1 var(--sans); text-decoration: none; cursor: pointer; text-align: center;
+  background: var(--olivo-fuerte); color: #fff;
+}
+.btn:hover { background: #505b2a; }
+.btn-secundario { background: transparent; color: var(--olivo-fuerte); border-color: var(--olivo-fuerte); }
+.btn-secundario:hover { background: rgba(95, 107, 50, .08); }
+.btn[disabled], .btn[aria-disabled="true"] { background: var(--crema-2); color: var(--tinta); border-color: var(--linea); cursor: not-allowed; opacity: .75; }
+
+/* ---------- Encabezado ---------- */
+.encabezado { position: sticky; top: 0; z-index: 40; background: var(--crema); border-bottom: 1px solid var(--linea); }
+.encabezado-fila { display: flex; align-items: center; gap: 4px; min-height: var(--alto-encabezado); }
+.marca { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--tinta); margin-right: auto; min-height: 44px; }
+.marca span { font: 600 24px/1 var(--serif); }
+.marca img { height: 38px; width: auto; }
+
+.carrito-icono, .hamburguesa {
+  position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px;
+  color: var(--tinta); background: none; border: 0; border-radius: 12px; cursor: pointer;
+}
+.contador {
+  position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--olivo-fuerte); color: #fff; font: 700 12px/20px var(--sans); text-align: center;
+}
+/* Menú móvil: panel que baja del encabezado. */
+.menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--crema); border-bottom: 1px solid var(--linea); padding: 8px var(--margen) 12px; box-shadow: 0 12px 24px -16px rgba(61, 66, 36, .35); }
+.menu.abierto { display: flex; flex-direction: column; }
+.menu a { display: flex; align-items: center; min-height: 48px; padding: 0 8px; color: var(--tinta); text-decoration: none; font-weight: 500; border-radius: 10px; }
+.menu a[aria-current="page"] { color: var(--olivo-fuerte); background: var(--crema-2); font-weight: 700; }
+
+/* ---------- Portada ---------- */
+.portada { padding-block: 14px 6px; } /* padding-block: no pisa el margen lateral de .contenedor */
+.portada-grid { display: grid; grid-template-columns: 1fr 104px; gap: 4px 12px; align-items: start; }
+.etiqueta { grid-column: 1; justify-self: start; display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--crema-2); color: var(--tinta); font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+.portada h1 { grid-column: 1; font-size: 28px; }
+.portada h1 em { color: var(--olivo-fuerte); }
+.portada-img { grid-column: 2; grid-row: 1 / span 2; margin-top: 4px; }
+.portada-img img { display: block; width: 100%; aspect-ratio: 500 / 518; object-fit: contain; }
+.portada-texto { grid-column: 1 / -1; color: var(--suave); margin-top: 6px; }
+.portada-botones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.portada-botones .btn { flex: 1 1 auto; padding: 0 16px; white-space: nowrap; }
+
+/* Franja de beneficios: carrusel en celular, 3 columnas en escritorio. */
+.beneficios { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px var(--margen) 6px; margin: 0 calc(var(--margen) * -1); scrollbar-width: none; }
+.beneficios::-webkit-scrollbar { display: none; }
+.beneficio { flex: 0 0 min(240px, 74%); scroll-snap-align: start; display: flex; gap: 10px; align-items: center; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 14px; padding: 10px 12px; }
+.beneficio svg { flex: none; color: var(--olivo); }
+.beneficio strong { display: block; font-size: 14px; line-height: 1.25; }
+.beneficio span { display: block; font-size: 13px; color: var(--suave); line-height: 1.3; }
+
+/* ---------- Secciones ---------- */
+.seccion { padding-block: 28px 8px; }
+.seccion-alterna { background: var(--crema-2); margin-top: 24px; padding: 32px 0; }
+.seccion-titulo { margin-bottom: 4px; }
+.seccion-sub { color: var(--suave); margin-bottom: 16px; }
+.seccion-alterna .seccion-sub { color: var(--tinta); }
+
+/* ---------- Catálogo ---------- */
+.catalogo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0; }
+.tarjeta-producto { display: flex; flex-direction: column; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; }
+.tarjeta-abrir { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; flex: 1; }
+.foto { position: relative; aspect-ratio: 4 / 3; background: var(--crema-2); display: grid; place-items: center; overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-vacia { text-align: center; padding: 6px; }
+.foto-vacia img { width: 56%; height: auto; max-height: 72%; object-fit: contain; opacity: .9; }
+.foto-vacia span { display: block; font-size: 12px; font-weight: 500; color: var(--tinta); margin-top: 2px; }
+.agotado .foto img:not(.mascota) { filter: grayscale(.7); opacity: .7; }
+.tarjeta-cuerpo { padding: 10px 12px 4px; }
+.tipo { font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); }
+.tarjeta-cuerpo h3 { font-size: 18px; margin: 2px 0 4px; }
+.meta { font-size: 14px; color: var(--suave); }
+.precio { font: 600 20px/1.2 var(--serif); margin-top: 4px; }
+.quedan { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--error); }
+.acciones { padding: 8px 12px 12px; }
+.acciones .btn { width: 100%; min-height: 44px; padding: 0 12px; font-size: 15px; }
+
+/* Selector de cantidad  − 1 + */
+.selector { display: flex; align-items: center; justify-content: space-between; border: 1.5px solid var(--olivo-fuerte); border-radius: 999px; min-height: 44px; background: var(--tarjeta); }
+.selector button { width: 44px; height: 44px; border: 0; border-radius: 999px; background: none; color: var(--olivo-fuerte); font: 500 22px/1 var(--sans); cursor: pointer; }
+.selector button:disabled { color: var(--suave); opacity: .45; cursor: not-allowed; }
+.selector output { min-width: 28px; text-align: center; font-weight: 700; }
+
+/* ---------- Detalle de producto (hoja inferior en celular) ---------- */
+dialog.detalle { border: 0; padding: 0; background: var(--tarjeta); color: var(--tinta); width: 100%; max-width: 100%; max-height: 88vh; max-height: 88dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; overflow: auto; }
+dialog.detalle::backdrop { background: rgba(61, 66, 36, .5); }
+.detalle-cerrar { position: absolute; top: 8px; right: 8px; z-index: 2; width: 44px; height: 44px; border-radius: 999px; border: 0; background: rgba(251, 249, 242, .92); color: var(--tinta); display: grid; place-items: center; cursor: pointer; }
+.detalle .foto { aspect-ratio: 4 / 3; }
+.detalle-cuerpo { padding: 16px var(--margen) calc(20px + var(--safe-abajo)); }
+.detalle-cuerpo h2 { font-size: 26px; margin: 2px 0 6px; }
+.detalle-cuerpo p.descripcion { margin: 10px 0 14px; }
+.detalle-acciones { margin-top: 12px; }
+.detalle-acciones .btn { width: 100%; }
+body:has(dialog[open]) { overflow: hidden; }
+
+/* ---------- Cómo pedir ---------- */
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: paso; }
+.paso { display: flex; gap: 14px; align-items: center; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px; }
+.paso-icono { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--crema-2); color: var(--olivo-fuerte); display: grid; place-items: center; }
+.paso h3 { font-size: 18px; }
+.paso p { font-size: 14px; color: var(--suave); }
+
+/* ---------- Reseñas destacadas ---------- */
+.estrellas { color: var(--olivo-fuerte); letter-spacing: 2px; font-size: 18px; }
+.resumen-resenas { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.resenas-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.resena { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px; }
+.resena p { margin-top: 6px; }
+.resena footer { margin-top: 8px; font-size: 14px; color: var(--suave); }
+
+/* ---------- Bloque cliente frecuente ---------- */
+.lealtad { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px; }
+.lealtad img { width: 44px; height: auto; }
+.lealtad .btn { grid-column: 1 / -1; }
+
+/* ---------- Pie ---------- */
+.pie { margin-top: 32px; background: var(--crema-2); padding: 28px 0 20px; }
+.pie-grid { display: grid; gap: 22px; }
+.pie-marca img { display: block; }
+.pie-marca p { margin-top: 10px; max-width: 30ch; }
+.pie-enlaces { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.pie-enlaces a { display: flex; align-items: center; min-height: 44px; color: var(--tinta); }
+.redes { display: flex; gap: 8px; margin-top: 10px; }
+.redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--tarjeta); border: 1px solid var(--linea); color: var(--olivo-fuerte); }
+.pie-hecho { text-align: center; margin-top: 20px; font-size: 14px; }
+
+/* ---------- Barra fija de carrito y botón de WhatsApp ---------- */
+.barra-carrito {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+  min-height: calc(var(--alto-barra) + var(--safe-abajo)); padding: 0 var(--margen) var(--safe-abajo);
+  background: var(--olivo-fuerte); color: #fff; text-decoration: none; font-weight: 700; text-align: center;
+  box-shadow: 0 -6px 18px -10px rgba(61, 66, 36, .6);
+}
+.barra-carrito[hidden], .btn-whatsapp[hidden] { display: none; }
+.btn-whatsapp {
+  position: fixed; right: 14px; bottom: calc(16px + var(--safe-abajo)); z-index: 31;
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--whatsapp); color: #0B3D1E; box-shadow: 0 6px 16px -4px rgba(0, 0, 0, .35);
+}
+/* Si la barra de carrito se ve, el botón sube para quedar arriba de ella. */
+body.con-barra .btn-whatsapp { bottom: calc(var(--alto-barra) + var(--safe-abajo) + 14px); }
+
+/* ---------- Avisos ---------- */
+.toasts { position: fixed; left: 0; right: 0; bottom: calc(var(--alto-barra) + var(--safe-abajo) + 80px); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 var(--margen); }
+.toast { background: var(--tinta); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .5); animation: entra .2s ease-out; max-width: 100%; }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Páginas simples (404, próximamente) ---------- */
+.pagina-simple { text-align: center; padding-block: 40px 24px; }
+.pagina-simple img { width: 140px; height: auto; margin: 0 auto 12px; display: block; }
+.pagina-simple p { color: var(--suave); margin: 8px 0 20px; }
+.cargando, .error-carga { text-align: center; padding: 48px 0; color: var(--suave); }
+
+/* ---------- Tableta y escritorio ---------- */
+@media (min-width: 640px) {
+  :root { --margen: 24px; }
+  .catalogo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .pasos { grid-template-columns: repeat(3, 1fr); }
+  .paso { flex-direction: column; text-align: center; padding: 20px 16px; }
+  .resenas-lista { grid-template-columns: repeat(3, 1fr); }
+  .beneficios { margin: 0; padding-inline: 0; overflow: visible; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .beneficio { flex: none; }
+  .lealtad { grid-template-columns: auto 1fr auto; }
+  .lealtad .btn { grid-column: auto; }
+  dialog.detalle { width: min(720px, calc(100% - 48px)); margin: auto; border-radius: 20px; display: none; }
+  dialog.detalle[open] { display: grid; grid-template-columns: 1fr 1fr; }
+  .detalle .foto { aspect-ratio: auto; min-height: 320px; height: 100%; }
+}
+@media (min-width: 900px) {
+  h1 { font-size: 40px; }
+  h2 { font-size: 32px; }
+  .encabezado-fila { gap: 8px; }
+  .hamburguesa { display: none; }
+  .menu { display: flex; position: static; flex-direction: row; gap: 2px; padding: 0; border: 0; box-shadow: none; background: none; margin-left: auto; }
+  .menu a { padding: 0 12px; font-size: 15px; }
+  .marca { margin-right: 0; }
+  .portada { padding-block: 28px 12px; }
+  /* Filas flexibles arriba y abajo: el texto queda centrado junto a la foto, sin huecos entre sus renglones. */
+  .portada-grid { grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; gap: 6px 48px; align-items: center; }
+  .etiqueta { grid-row: 2; }
+  .portada h1 { grid-row: 3; }
+  .portada-texto { grid-row: 4; }
+  .portada-botones { grid-row: 5; }
+  .portada h1 { font-size: 46px; }
+  .portada-img { grid-column: 2; grid-row: 1 / 7; margin: 0; justify-self: end; width: min(100%, 320px); }
+  .portada-img img { border-radius: 24px; aspect-ratio: 4 / 5; object-fit: cover; }
+  .portada-texto { font-size: 18px; max-width: 46ch; }
+  .portada-botones { justify-content: flex-start; }
+  .portada-botones .btn { flex: 0 0 auto; }
+  .pie-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  .pie-enlaces { grid-template-columns: repeat(3, auto); justify-content: end; gap: 0 28px; }
+}
+@media (min-width: 1100px) { .catalogo-grid { gap: 20px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

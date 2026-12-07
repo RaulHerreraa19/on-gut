@@ -290,5 +290,7 @@ describe('Sitio', () => {
     assert.equal((await fetch(base + '/api/x')).status, 404);
     assert.equal((await fetch(base + '/foto.jpg')).status, 404);
     assert.equal((await fetch(base + '/')).headers.get('x-content-type-options'), 'nosniff');
+    assert.ok((await (await fetch(base + '/')).text()).includes(`content="${base}/img/og-image.jpg"`)); // og:image con dominio completo
+    assert.equal((await fetch(base + '/manifest.webmanifest')).status, 200);
   });
 });

@@ -1,0 +1,15 @@
+{
+  "name": "On Gut",
+  "short_name": "On Gut",
+  "description": "Chips de jícama y takis de coliflor deshidratados, hechos en Colima.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F0E4",
+  "theme_color": "#5F6B32",
+  "icons": [
+    { "src": "/img/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
