@@ -486,3 +486,15 @@ describe('Comisión ✅', () => {
     assert.equal(mesMexico('2027-01-01T07:00:00Z'), '2027-01');
   });
 });
+
+describe('Ajuste manual de clientes (admin)', async () => {
+  const { ajustarCliente } = await import('../lib/logic.js');
+  test('corrige sellos y bolsas gratis, con límites', () => {
+    const db = nuevaDb(); pagar(db, pedir(db));
+    const c = ajustarCliente(db, '3121110000', { stamps: 4, freeCredits: 2 });
+    assert.equal(c.stamps, 4); assert.equal(c.freeCredits, 2);
+    assert.throws(() => ajustarCliente(db, '3121110000', { stamps: 5 }), /de 0 a 4/);
+    assert.throws(() => ajustarCliente(db, '3121110000', { freeCredits: -1 }), /bolsas gratis/);
+    assert.throws(() => ajustarCliente(db, '3120000000', { stamps: 1 }), /no encontrado/);
+  });
+});
