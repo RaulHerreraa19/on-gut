@@ -2,19 +2,22 @@
 import { $, h } from './js/util.js';
 import { cargarCatalogo } from './js/catalogo.js';
 import { iniciarChrome, actualizarChrome } from './js/chrome.js';
+import { registrarNavegador } from './js/nav.js';
 
 const main = $('#contenido');
 
 // Ruta (sin barra final) -> módulo de la página.
 const PAGINAS = {
   '/': () => import('./js/pages/home.js'),
+  '/carrito': () => import('./js/pages/carrito.js'),
 };
-// Se construyen en los pasos 5 y 6: mientras tanto muestran "Muy pronto".
-const PENDIENTES = ['/carrito', '/rastrear', '/cliente-frecuente', '/resenas', '/ubicaciones', '/cuenta'];
+// Se construyen en el paso 6: mientras tanto muestran "Muy pronto".
+const PENDIENTES = ['/rastrear', '/cliente-frecuente', '/resenas', '/ubicaciones', '/cuenta'];
 
 function paginaPara(ruta) {
   if (PAGINAS[ruta]) return PAGINAS[ruta]();
-  if (PENDIENTES.includes(ruta) || ruta.startsWith('/pedido/')) return import('./js/pages/pronto.js');
+  if (ruta.startsWith('/pedido/')) return import('./js/pages/pedido.js');
+  if (PENDIENTES.includes(ruta)) return import('./js/pages/pronto.js');
   return import('./js/pages/404.js');
 }
 
@@ -55,6 +58,8 @@ function navegar(destino) {
   if (mismaPagina && nueva.hash) { desplazar(nueva.hash); return; }
   mostrar(nueva.pathname + nueva.search + nueva.hash);
 }
+
+registrarNavegador(navegar);
 
 // Los enlaces internos no recargan la página.
 document.addEventListener('click', (e) => {

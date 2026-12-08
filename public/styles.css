@@ -206,6 +206,87 @@ body.con-barra .btn-whatsapp { bottom: calc(var(--alto-barra) + var(--safe-abajo
 .pagina-simple p { color: var(--suave); margin: 8px 0 20px; }
 .cargando, .error-carga { text-align: center; padding: 48px 0; color: var(--suave); }
 
+/* ---------- Carrito, formularios y confirmación ---------- */
+.carrito, .confirmacion { padding-block: 20px 8px; }
+.checkout { display: grid; gap: 16px; }
+.checkout-campos { display: grid; gap: 16px; align-content: start; }
+.bloque { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 16px; margin: 0; min-width: 0; }
+.bloque > h2, .bloque > legend { font: 600 22px/1.15 var(--serif); letter-spacing: -0.01em; margin-bottom: 12px; padding: 0; }
+.bloque > legend { float: left; width: 100%; } .bloque > legend + * { clear: both; }
+.btn-grande { width: 100%; min-height: 54px; font-size: 17px; }
+.btn-grande + .nota, .nota { margin-top: 10px; font-size: 14px; color: var(--suave); text-align: center; }
+.btn-copiar { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--olivo-fuerte); background: transparent; color: var(--olivo-fuerte); font: 500 14px/1 var(--sans); cursor: pointer; flex: none; }
+.btn-copiar:hover { background: rgba(95, 107, 50, .08); }
+.enlace-boton { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--olivo-fuerte); text-decoration: underline; font: 500 14px/1 var(--sans); cursor: pointer; }
+
+/* Productos del carrito */
+.lineas { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.linea { display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; align-items: start; }
+.linea-foto .foto { border-radius: 10px; }
+.linea-foto .foto-vacia span { display: none; }
+.linea-info { display: grid; gap: 2px; min-width: 0; }
+.linea-info strong { font-family: var(--serif); font-size: 17px; }
+.linea-controles { display: flex; align-items: center; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.linea-controles .selector { width: 128px; }
+.linea-total { font: 600 18px/1.2 var(--serif); padding-top: 2px; }
+
+/* Entrega: tarjetas con botón de opción */
+.opcion { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1.5px solid var(--linea); border-radius: 14px; background: var(--crema); cursor: pointer; margin-bottom: 10px; }
+.opcion:has(input:checked) { border-color: var(--olivo-fuerte); background: #fff; box-shadow: inset 0 0 0 1px var(--olivo-fuerte); }
+.opcion:has(input:focus-visible) { outline: 3px solid var(--olivo); outline-offset: 2px; }
+.opcion input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--olivo-fuerte); flex: none; }
+.opcion strong { display: block; }
+.opcion small { display: block; color: var(--suave); font-size: 14px; }
+.entrega-campos { display: grid; gap: 12px; margin-top: 6px; }
+.entrega-campos[hidden] { display: none; }
+
+/* Campos */
+.campo { display: grid; gap: 6px; }
+.bloque > .campo + .campo, .campo-ayuda + .campo { margin-top: 14px; }
+.entrega-campos > .campo-ayuda { margin-bottom: -4px; }
+.campo label { font-weight: 500; font-size: 15px; }
+.opcional { font-weight: 400; color: var(--suave); }
+.campo input, .campo select, .campo textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--linea); border-radius: 12px; background: #fff; color: var(--tinta); font: 400 16px/1.4 var(--sans); }
+.campo textarea { resize: vertical; }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline: 3px solid var(--olivo); outline-offset: 1px; border-color: var(--olivo-fuerte); }
+.campo [aria-invalid="true"] { border-color: var(--error); }
+.mayusculas { text-transform: uppercase; }
+.campo-ayuda { font-size: 14px; color: var(--suave); }
+.campo-error { font-size: 14px; font-weight: 500; color: var(--error); }
+.campo-error[hidden] { display: none; }
+.codigo-mensaje { font-size: 14px; min-height: 1.4em; color: var(--suave); }
+.codigo-mensaje.bueno { color: var(--exito-texto); font-weight: 500; }
+.codigo-mensaje.malo { color: var(--error); font-weight: 500; }
+
+/* Resumen */
+.resumen-filas { display: grid; grid-template-columns: 1fr auto; gap: 6px 0; margin: 0 0 12px; }
+.resumen-filas dt, .resumen-filas dd { margin: 0; }
+.resumen-filas dd { text-align: right; font-variant-numeric: tabular-nums; padding-left: 12px; }
+.resumen-filas .descuento { color: var(--exito-texto); font-weight: 500; }
+.resumen-filas .total { font: 600 22px/1.3 var(--serif); padding-top: 8px; margin-top: 4px; border-top: 1px solid var(--linea); }
+.aviso-gratis { font-size: 14px; color: var(--exito-texto); font-weight: 500; margin-bottom: 10px; }
+.aviso-gratis[hidden] { display: none; }
+.bloque-resumen .campo-error { margin-bottom: 10px; }
+.bloque-resumen .btn-grande { margin-top: 4px; }
+
+/* Confirmación */
+.gracias { text-align: center; padding: 8px 0 4px; }
+.gracias img { width: 150px; height: auto; display: block; margin: 0 auto 6px; }
+.estado-pedido { display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 999px; background: var(--crema-2); font-size: 14px; font-weight: 500; }
+.confirmacion { display: grid; gap: 14px; max-width: 640px; }
+.etiqueta-chica { font: 500 13px/1 var(--sans) !important; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); margin-bottom: 6px !important; }
+.folio-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.folio { font: 600 36px/1 var(--serif); letter-spacing: .06em; }
+.folio-caja .btn { margin-top: 12px; width: 100%; }
+.total-pagar { font-size: 18px; margin-bottom: 12px; }
+.total-pagar strong { font: 600 28px/1 var(--serif); }
+.datos { display: grid; gap: 4px; margin-bottom: 16px; }
+.dato { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.dato-etiqueta { display: block; font-size: 13px; color: var(--suave); }
+.dato-valor { display: block; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.detalle-lista { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.detalle-lista li { display: flex; justify-content: space-between; gap: 12px; }
+
 /* ---------- Tableta y escritorio ---------- */
 @media (min-width: 640px) {
   :root { --margen: 24px; }
@@ -222,6 +303,8 @@ body.con-barra .btn-whatsapp { bottom: calc(var(--alto-barra) + var(--safe-abajo
   .detalle .foto { aspect-ratio: auto; min-height: 320px; height: 100%; }
 }
 @media (min-width: 900px) {
+  .checkout { grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+  .checkout-resumen { position: sticky; top: calc(var(--alto-encabezado) + 16px); }
   h1 { font-size: 40px; }
   h2 { font-size: 32px; }
   .encabezado-fila { gap: 8px; }

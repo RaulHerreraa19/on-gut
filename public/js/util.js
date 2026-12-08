@@ -58,6 +58,7 @@ const TRAZOS = {
   celular: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/><path d="M9 7l2 2 4-4" />',
   caja: '<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>',
   cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
+  copiar: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
   facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
   whatsapp: '<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',
@@ -76,4 +77,22 @@ export function estrellas(n) {
   return h('span', {},
     h('span', { class: 'estrellas', 'aria-hidden': 'true' }, '★'.repeat(entero) + '☆'.repeat(5 - entero)),
     h('span', { class: 'solo-lectores' }, `${entero} ${entero === 1 ? 'estrella' : 'estrellas'}`));
+}
+
+// Nombre de cada estado de pedido, como lo ve el cliente.
+export const ETIQUETA_ESTADO = {
+  recibido: 'Esperando tu pago', pagado: 'Pago confirmado', preparando: 'En preparación',
+  en_camino: 'En camino', entregado: 'Entregado', cancelado: 'Cancelado',
+};
+
+// Copia al portapapeles (con plan B para navegadores sin la API) y avisa.
+export async function copiar(texto, que = 'Texto') {
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch {
+    const t = h('textarea', { style: 'position:fixed;opacity:0', 'aria-hidden': 'true' });
+    t.value = texto; document.body.append(t); t.select();
+    try { document.execCommand('copy'); } finally { t.remove(); }
+  }
+  toast(`${que} copiado`);
 }

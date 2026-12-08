@@ -2,18 +2,11 @@
 import { h, api, dinero, bolsas, icono, estrellas, toast } from '../util.js';
 import { cargarCatalogo, maxPara } from '../catalogo.js';
 import { alCambiar, cantidad, fijar } from '../carrito.js';
+import { foto, selectorCantidad } from '../componentes.js';
 
 export const titulo = 'On Gut · Chips de jícama y takis de coliflor';
 
 // ---------- Piezas ----------
-
-function foto(p, { alt = '' } = {}) {
-  if (p.image) return h('div', { class: 'foto' }, h('img', { src: p.image, alt, width: 800, height: 600, loading: 'lazy' }));
-  // Sin foto: nunca se repite la de otro sabor.
-  return h('div', { class: 'foto' }, h('div', { class: 'foto-vacia' },
-    h('img', { class: 'mascota', src: '/img/mascota.png', alt: '', width: 500, height: 530, loading: 'lazy' }),
-    h('span', {}, 'Foto próximamente')));
-}
 
 // Botón "Agregar" o selector − cantidad + (o "Agotado"). Se vuelve a pintar cuando cambia el carrito.
 function pintarAcciones(cont, p) {
@@ -26,10 +19,7 @@ function pintarAcciones(cont, p) {
   } else if (qty === 0) {
     nuevo = h('button', { class: 'btn', type: 'button', onclick: () => { fijar(p.id, 1, max); toast(`Agregado: ${p.name}`); } }, 'Agregar');
   } else {
-    nuevo = h('div', { class: 'selector', role: 'group', 'aria-label': `Cantidad de ${p.name}` },
-      h('button', { type: 'button', 'aria-label': `Quitar una bolsa de ${p.name}`, onclick: () => fijar(p.id, qty - 1, max) }, '−'),
-      h('output', { 'aria-live': 'polite' }, String(qty)),
-      h('button', { type: 'button', disabled: qty >= max, 'aria-label': qty >= max ? `Ya tienes todas las bolsas disponibles de ${p.name}` : `Sumar una bolsa de ${p.name}`, onclick: () => fijar(p.id, qty + 1, max) }, '+'));
+    nuevo = selectorCantidad(p, qty, max);
   }
   cont.replaceChildren(nuevo);
   // El botón que tenía el foco desaparece al re-pintar: el foco pasa al nuevo control.
